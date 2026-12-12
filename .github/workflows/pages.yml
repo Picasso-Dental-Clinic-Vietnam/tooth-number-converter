@@ -25,7 +25,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html styles.css sw.js manifest.webmanifest icons src _site/
+          cp -r index.html styles.css sw.js manifest.webmanifest sitemap.xml 68e9cb10e075d1e85f2f08de6073aa12.txt icons src _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -33,3 +33,11 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Submit to IndexNow (Bing, Yandex, Seznam, Naver)
+        continue-on-error: true
+        run: |
+          BASE="https://picasso-dental-clinic-vietnam.github.io/tooth-number-converter/"
+          for i in 1 2 3 4 5 6; do curl -sf -o /dev/null "${BASE}68e9cb10e075d1e85f2f08de6073aa12.txt" && break; sleep 20; done
+          curl -s -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"picasso-dental-clinic-vietnam.github.io\",\"key\":\"68e9cb10e075d1e85f2f08de6073aa12\",\"keyLocation\":\"${BASE}68e9cb10e075d1e85f2f08de6073aa12.txt\",\"urlList\":[\"${BASE}\"]}"
