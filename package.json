@@ -1,0 +1,20 @@
+{
+  "name": "tooth-number-converter",
+  "version": "1.0.0",
+  "description": "Convert tooth numbers between FDI (ISO 3950), Universal (ADA), Palmer, Haderup and alphanumeric dental notation. Zero dependencies, mobile-first web app included.",
+  "type": "module",
+  "main": "./src/teeth.js",
+  "exports": { ".": "./src/teeth.js" },
+  "files": ["src/teeth.js", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "python3 -m http.server 8080"
+  },
+  "keywords": ["dental", "dentistry", "tooth", "teeth", "fdi", "iso-3950", "universal-numbering", "palmer", "haderup", "odontogram", "dental-chart", "converter"],
+  "author": "Picasso Dental Clinic (https://picassodental.vn)",
+  "homepage": "https://picassodental.github.io/tooth-number-converter/",
+  "repository": { "type": "git", "url": "git+https://github.com/picassodental/tooth-number-converter.git" },
+  "bugs": { "url": "https://github.com/picassodental/tooth-number-converter/issues" },
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tooth Number Converter: FDI, Universal, Palmer, Haderup</title>
+  <meta name="description" content="Free, open-source tooth number converter. Convert between FDI (ISO 3950), Universal (ADA), Palmer, Haderup and alphanumeric dental notation for adult and baby teeth. Tap-to-select chart, bulk lists, works offline.">
+  <meta name="theme-color" content="#fbf8f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11201a" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Tooth Number Converter">
+  <meta property="og:description" content="Convert FDI ↔ Universal ↔ Palmer ↔ Haderup tooth numbers. Open source, mobile-first, offline.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Tooth Number Converter","applicationCategory":"MedicalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","creator":{"@type":"Dentist","name":"Picasso Dental Clinic","url":"https://picassodental.vn"}}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#q" data-i18n="skip">Skip to converter</a>
+
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="32" height="32">
+      <div>
+        <h1 data-i18n="title">Tooth Number Converter</h1>
+        <p class="sub">FDI · Universal · Palmer · Haderup</p>
+      </div>
+    </div>
+    <button class="lang" id="lang" type="button" aria-label="Tiếng Việt">VI</button>
+  </header>
+
+  <main>
+    <section class="card input-card" aria-labelledby="q-label">
+      <label id="q-label" for="q" data-i18n="inputLabel">Type a tooth in any notation</label>
+      <div class="field">
+        <input id="q" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="36, #19, UL6, 6┘, K">
+        <button type="button" class="clear" id="clear" aria-label="Clear" hidden>×</button>
+      </div>
+      <div class="keys" role="group" aria-label="Palmer &amp; Haderup symbols" id="keys">
+        <button type="button" data-k="┘" aria-label="Palmer upper right">┘</button>
+        <button type="button" data-k="└" aria-label="Palmer upper left">└</button>
+        <button type="button" data-k="┐" aria-label="Palmer lower right">┐</button>
+        <button type="button" data-k="┌" aria-label="Palmer lower left">┌</button>
+        <button type="button" data-k="+">+</button>
+        <button type="button" data-k="-">−</button>
+        <button type="button" data-k="#">#</button>
+      </div>
+      <div class="row">
+        <span class="row-label" id="nums-label" data-i18n="numbersMean">Bare numbers are</span>
+        <div class="seg" role="radiogroup" aria-labelledby="nums-label" data-name="numbers">
+          <button type="button" role="radio" data-v="auto" data-i18n="auto">Auto</button>
+          <button type="button" role="radio" data-v="fdi">FDI</button>
+          <button type="button" role="radio" data-v="universal">Universal</button>
+        </div>
+      </div>
+      <p class="hint" id="hint" aria-live="polite"></p>
+    </section>
+
+    <section class="card result" id="result" aria-live="polite" aria-atomic="true" hidden>
+      <div class="result-head">
+        <div>
+          <h2 id="r-name"></h2>
+          <p class="meta" id="r-meta"></p>
+        </div>
+        <button type="button" class="ghost small" id="share" data-i18n="share">Share</button>
+      </div>
+      <ul class="codes" id="r-codes"></ul>
+      <button type="button" class="ghost wide" id="add" data-i18n="addToList">+ Add to list</button>
+    </section>
+
+    <section class="card chart-card" aria-labelledby="chart-h">
+      <div class="card-head">
+        <h2 id="chart-h" data-i18n="chart">Tap a tooth</h2>
+        <div class="seg" role="radiogroup" aria-label="Dentition" data-name="dentition">
+          <button type="button" role="radio" data-v="permanent" data-i18n="adult">Adult</button>
+          <button type="button" role="radio" data-v="primary" data-i18n="baby">Baby</button>
+        </div>
+      </div>
+      <div class="seg full" role="radiogroup" aria-label="Chart labels" data-name="labels">
+        <button type="button" role="radio" data-v="fdi">FDI</button>
+        <button type="button" role="radio" data-v="universal">Universal</button>
+        <button type="button" role="radio" data-v="palmer">Palmer</button>
+        <button type="button" role="radio" data-v="haderup">Haderup</button>
+      </div>
+      <div class="chart-wrap">
+        <svg id="chart" viewBox="0 0 360 470" role="group" aria-label="Dental chart"></svg>
+      </div>
+      <p class="view-note" data-i18n="viewNote">Dentist's view: the patient's right is on your left.</p>
+    </section>
+
+    <section class="card" aria-labelledby="bulk-h">
+      <details id="bulk-details">
+        <summary><h2 id="bulk-h" data-i18n="bulk">Convert a list</h2></summary>
+        <label for="bulk" class="sr" data-i18n="bulk">Convert a list</label>
+        <textarea id="bulk" rows="3" spellcheck="false" autocapitalize="characters" placeholder="18 17 16, 13-23, #19, UL6"></textarea>
+        <div class="row">
+          <span class="row-label" id="to-label" data-i18n="convertTo">Convert to</span>
+          <select id="to" aria-labelledby="to-label">
+            <option value="fdi">FDI</option>
+            <option value="universal">Universal</option>
+            <option value="palmer">Palmer</option>
+            <option value="haderup">Haderup</option>
+            <option value="alphanumeric">Alphanumeric</option>
+          </select>
+        </div>
+        <div class="out">
+          <output id="bulk-out" for="bulk to"></output>
+          <button type="button" class="primary" id="bulk-copy" data-i18n="copy">Copy</button>
+        </div>
+        <div class="table-scroll"><table id="bulk-table" class="tbl"></table></div>
+        <button type="button" class="ghost wide" id="csv" data-i18n="copyCsv">Copy table as CSV</button>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="ref-h">
+      <details>
+        <summary><h2 id="ref-h" data-i18n="reference">Full reference chart</h2></summary>
+        <div class="table-scroll"><table id="ref" class="tbl ref"></table></div>
+      </details>
+    </section>
+
+    <section class="card about" aria-labelledby="about-h">
+      <details>
+        <summary><h2 id="about-h" data-i18n="aboutH">About the notation systems</h2></summary>
+        <div id="about"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><span data-i18n="madeBy">Free and open source, by</span> <a href="https://picassodental.vn" rel="noopener">Picasso Dental Clinic</a></p>
+    <p><a href="https://github.com/picassodental/tooth-number-converter" rel="noopener" data-i18n="source">Source code on GitHub</a> · MIT</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
