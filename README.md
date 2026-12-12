@@ -244,7 +244,10 @@ There is no build step. Upload the folder to any static host (GitHub Pages, Netl
 ```html
 <iframe src="https://picasso-dental-clinic-vietnam.github.io/tooth-number-converter/" title="Tooth number converter"
         style="width:100%;max-width:720px;height:900px;border:0"></iframe>
+<p style="font-size:13px">Tooth number converter by <a href="https://picassodental.vn">Picasso Dental Clinic</a></p>
 ```
+
+Please keep the credit line under the frame. The tool is free; the link is how we keep it that way.
 
 ## Project structure
 

@@ -10,7 +10,7 @@ const STR = {
     numbersMean: 'Bare numbers are', auto: 'Auto', share: 'Share', addToList: '+ Add to list',
     chart: 'Tap a tooth', adult: 'Adult', baby: 'Baby', viewNote: "Dentist's view: the patient's right is on your left.",
     bulk: 'Convert a list', convertTo: 'Convert to', copy: 'Copy', copyCsv: 'Copy table as CSV',
-    reference: 'Full reference chart', aboutH: 'About the notation systems', madeBy: 'Free and open source, by',
+    reference: 'Full reference chart', aboutH: 'About the notation systems', madeBy: 'Free and open source, by', clinics: ', dental clinics in Hanoi, Da Nang, Ho Chi Minh City and Da Lat',
     source: 'Source code on GitHub', rightShort: 'R', leftShort: 'L', upper: 'Upper', lower: 'Lower',
     tapHint: 'Tap any tooth', tapCopy: 'Tap to copy', copied: 'Copied', linkCopied: 'Link copied',
     readAs: (sys) => `Read as ${sys}.`, meant: (sys, v) => `Meant ${sys} ${v}?`, switchTo: 'Switch',
@@ -28,7 +28,7 @@ const STR = {
     numbersMean: 'Số thuần là', auto: 'Tự động', share: 'Chia sẻ', addToList: '+ Thêm vào danh sách',
     chart: 'Chạm vào một răng', adult: 'Vĩnh viễn', baby: 'Răng sữa', viewNote: 'Góc nhìn nha sĩ: bên phải bệnh nhân nằm bên trái màn hình.',
     bulk: 'Chuyển đổi danh sách', convertTo: 'Chuyển sang', copy: 'Sao chép', copyCsv: 'Sao chép bảng (CSV)',
-    reference: 'Bảng tra cứu đầy đủ', aboutH: 'Về các hệ thống ký hiệu', madeBy: 'Miễn phí và mã nguồn mở, bởi',
+    reference: 'Bảng tra cứu đầy đủ', aboutH: 'Về các hệ thống ký hiệu', madeBy: 'Miễn phí và mã nguồn mở, bởi', clinics: ', hệ thống nha khoa tại Hà Nội, Đà Nẵng, TP. Hồ Chí Minh và Đà Lạt',
     source: 'Mã nguồn trên GitHub', rightShort: 'P', leftShort: 'T', upper: 'Hàm trên', lower: 'Hàm dưới',
     tapHint: 'Chạm vào một răng', tapCopy: 'Chạm để sao chép', copied: 'Đã sao chép', linkCopied: 'Đã sao chép liên kết',
     readAs: (sys) => `Hiểu theo ${sys}.`, meant: (sys, v) => `Ý bạn là ${sys} ${v}?`, switchTo: 'Đổi',
@@ -56,7 +56,8 @@ const ABOUT = {
 <p>Used in Denmark and parts of Scandinavia. Plus means upper and minus means lower. The sign sits on the midline side: <code>8+</code> upper right, <code>+8</code> upper left, <code>8-</code> lower right, <code>-8</code> lower left. Baby teeth have a leading zero, for example <code>05+</code>.</p>
 <h3>Ambiguous numbers</h3>
 <p><code>11</code> to <code>32</code> mean different teeth in FDI and Universal. In Auto mode, numbers that only exist in one system are read that way. Numbers valid in both are read as FDI, and the tool offers a one-tap switch. Type <code>#11</code> or <code>U11</code> to force Universal, or <code>FDI:11</code> to force FDI.</p>
-<p>Eruption ages are typical ranges from American Dental Association charts. Individual children vary. This tool is a reference aid and does not replace clinical judgement.</p>`,
+<p>Eruption ages are typical ranges from American Dental Association charts. Individual children vary. This tool is a reference aid and does not replace clinical judgement.</p>
+<p>This converter is built and maintained by <a href="https://picassodental.vn">Picasso Dental Clinic</a>, a dental clinic group in Vietnam. Every chart in our clinics is written in FDI, and we made this tool for colleagues and patients who meet other systems.</p>`,
   vi: `
 <p>Nha sĩ trên thế giới đánh số răng theo nhiều cách khác nhau. Cùng một răng, răng hàm lớn thứ nhất hàm dưới bên trái, là <code>36</code> theo FDI, <code>19</code> theo Universal, <code>┌6</code> theo Palmer và <code>-6</code> theo Haderup. Công cụ này chuyển đổi giữa tất cả các hệ thống.</p>
 <h3>FDI / ISO 3950 (hai chữ số)</h3>
@@ -69,7 +70,8 @@ const ABOUT = {
 <p>Dùng ở Đan Mạch và một phần Bắc Âu. Dấu cộng là hàm trên, dấu trừ là hàm dưới, đặt ở phía đường giữa: <code>8+</code> trên phải, <code>+8</code> trên trái, <code>8-</code> dưới phải, <code>-8</code> dưới trái. Răng sữa có thêm số 0, ví dụ <code>05+</code>.</p>
 <h3>Số dễ nhầm lẫn</h3>
 <p>Các số từ <code>11</code> đến <code>32</code> chỉ những răng khác nhau trong FDI và Universal. Ở chế độ Tự động, số chỉ tồn tại trong một hệ thống sẽ được hiểu theo hệ thống đó; số hợp lệ ở cả hai được hiểu theo FDI và bạn có thể đổi bằng một chạm. Gõ <code>#11</code> hoặc <code>U11</code> để ép Universal, <code>FDI:11</code> để ép FDI.</p>
-<p>Thời điểm mọc răng là khoảng thường gặp theo bảng của Hiệp hội Nha khoa Hoa Kỳ (ADA); mỗi trẻ có thể khác. Công cụ chỉ mang tính tham khảo, không thay thế chẩn đoán lâm sàng.</p>`,
+<p>Thời điểm mọc răng là khoảng thường gặp theo bảng của Hiệp hội Nha khoa Hoa Kỳ (ADA); mỗi trẻ có thể khác. Công cụ chỉ mang tính tham khảo, không thay thế chẩn đoán lâm sàng.</p>
+<p>Công cụ được phát triển và duy trì bởi <a href="https://picassodental.vn">Nha khoa Picasso</a>, hệ thống phòng khám nha khoa tại Việt Nam. Mọi hồ sơ tại phòng khám của chúng tôi đều ghi theo FDI; chúng tôi làm công cụ này cho đồng nghiệp và bệnh nhân khi gặp các hệ thống khác.</p>`,
 };
 
 /* ---------------- state ---------------- */

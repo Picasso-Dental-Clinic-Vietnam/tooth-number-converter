@@ -13,7 +13,10 @@ Examples
   tooth 11 --numbers universal
   echo "18 17 16" | tooth --to palmer
 
-Systems: ${SYSTEMS.join(', ')}`;
+Systems: ${SYSTEMS.join(', ')}
+
+By Picasso Dental Clinic, Vietnam: https://picassodental.vn
+Web app: https://picasso-dental-clinic-vietnam.github.io/tooth-number-converter/`;
 
 const args = process.argv.slice(2);
 const opts = { numbers: 'auto', lang: 'en' };

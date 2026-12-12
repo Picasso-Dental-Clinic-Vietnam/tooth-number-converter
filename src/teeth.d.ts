@@ -1,3 +1,4 @@
+// Types for tooth-number-converter, by Picasso Dental Clinic: https://picassodental.vn
 export type System = 'fdi' | 'universal' | 'palmer' | 'haderup' | 'alphanumeric';
 export type Quadrant = 1 | 2 | 3 | 4;
 

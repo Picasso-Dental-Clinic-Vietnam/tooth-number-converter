@@ -4,6 +4,8 @@
  * Converts between FDI (ISO 3950), Universal (ADA), Palmer, Haderup and
  * alphanumeric (UR8) notation for permanent and primary teeth.
  *
+ * By Picasso Dental Clinic, Vietnam: https://picassodental.vn
+ *
  * Zero dependencies. Works in browsers, Node.js, Deno and Bun.
  *
  * A tooth is represented internally as a plain object:
