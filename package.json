@@ -50,13 +50,13 @@
     "cli"
   ],
   "author": "Picasso Dental Clinic (https://picassodental.vn)",
-  "homepage": "https://picassodental.github.io/tooth-number-converter/",
+  "homepage": "https://picasso-dental-clinic-vietnam.github.io/tooth-number-converter/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/picassodental/tooth-number-converter.git"
+    "url": "git+https://github.com/Picasso-Dental-Clinic-Vietnam/tooth-number-converter.git"
   },
   "bugs": {
-    "url": "https://github.com/picassodental/tooth-number-converter/issues"
+    "url": "https://github.com/Picasso-Dental-Clinic-Vietnam/tooth-number-converter/issues"
   },
   "license": "MIT",
   "engines": {

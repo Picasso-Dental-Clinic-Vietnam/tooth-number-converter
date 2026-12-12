@@ -10,12 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="https://picassodental.github.io/tooth-number-converter/"><b>Open the converter →</b></a><br>
+  <a href="https://picasso-dental-clinic-vietnam.github.io/tooth-number-converter/"><b>Open the converter →</b></a><br>
   <sub>Built and maintained by <a href="https://picassodental.vn">Picasso Dental Clinic</a>, Vietnam</sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/picassodental/tooth-number-converter/actions/workflows/ci.yml"><img src="https://github.com/picassodental/tooth-number-converter/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Picasso-Dental-Clinic-Vietnam/tooth-number-converter/actions/workflows/ci.yml"><img src="https://github.com/Picasso-Dental-Clinic-Vietnam/tooth-number-converter/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://www.npmjs.com/package/tooth-number-converter"><img src="https://img.shields.io/npm/v/tooth-number-converter?color=1e3a30" alt="npm"></a>
   <img src="https://img.shields.io/badge/dependencies-0-2d6a3e" alt="Zero dependencies">
   <img src="https://img.shields.io/badge/types-included-3f78ad" alt="TypeScript types included">
@@ -231,7 +231,7 @@ describe(parse('36').tooth, 'vi').name;
 ## Run it yourself
 
 ```sh
-git clone https://github.com/picassodental/tooth-number-converter.git
+git clone https://github.com/Picasso-Dental-Clinic-Vietnam/tooth-number-converter.git
 cd tooth-number-converter
 npm test     # no install needed
 npm start    # http://localhost:8080
@@ -242,7 +242,7 @@ There is no build step. Upload the folder to any static host (GitHub Pages, Netl
 **Embed it** on your clinic or school website:
 
 ```html
-<iframe src="https://picassodental.github.io/tooth-number-converter/" title="Tooth number converter"
+<iframe src="https://picasso-dental-clinic-vietnam.github.io/tooth-number-converter/" title="Tooth number converter"
         style="width:100%;max-width:720px;height:900px;border:0"></iframe>
 ```
 
@@ -264,7 +264,7 @@ test/teeth.test.js     node:test suite
 
 ## Contributing
 
-Corrections, translations and features are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). If you find a wrong conversion, please [open an issue](https://github.com/picassodental/tooth-number-converter/issues/new?template=notation-error.md) and cite a source.
+Corrections, translations and features are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). If you find a wrong conversion, please [open an issue](https://github.com/Picasso-Dental-Clinic-Vietnam/tooth-number-converter/issues/new?template=notation-error.md) and cite a source.
 
 ## Disclaimer
 

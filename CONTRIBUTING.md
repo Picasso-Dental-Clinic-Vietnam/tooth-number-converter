@@ -12,7 +12,7 @@ Thanks for helping improve the Tooth Number Converter. Dentists, students, devel
 ## Development
 
 ```sh
-git clone https://github.com/picassodental/tooth-number-converter.git
+git clone https://github.com/Picasso-Dental-Clinic-Vietnam/tooth-number-converter.git
 cd tooth-number-converter
 npm test          # runs node --test, no install needed
 npm start         # serves the app on http://localhost:8080
