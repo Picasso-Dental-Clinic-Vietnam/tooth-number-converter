@@ -16,7 +16,9 @@
 
 <p align="center">
   <a href="https://github.com/picassodental/tooth-number-converter/actions/workflows/ci.yml"><img src="https://github.com/picassodental/tooth-number-converter/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://www.npmjs.com/package/tooth-number-converter"><img src="https://img.shields.io/npm/v/tooth-number-converter?color=1e3a30" alt="npm"></a>
   <img src="https://img.shields.io/badge/dependencies-0-2d6a3e" alt="Zero dependencies">
+  <img src="https://img.shields.io/badge/types-included-3f78ad" alt="TypeScript types included">
   <img src="https://img.shields.io/badge/license-MIT-b3905a" alt="MIT license">
 </p>
 
@@ -49,9 +51,11 @@ Patients bring X-ray reports from abroad, referrals cross borders, and students 
 - **Accessible.** Semantic HTML, screen-reader labels on every tooth, visible focus, 44 px touch targets, light and dark themes, and reduced-motion support.
 - **Private.** No analytics, no cookies, no network requests after load. Everything runs on your device.
 
-**As a library**
+**As an npm package** ([`tooth-number-converter`](https://www.npmjs.com/package/tooth-number-converter))
 
-- One ES module, `src/teeth.js`, about 15 KB unminified with no dependencies. Runs in browsers, Node.js 18+, Deno and Bun.
+- `npm install tooth-number-converter`. Zero dependencies, 14 KB packed.
+- Works with `import` and `require()`, ships TypeScript types, and runs in browsers, Node.js 18+, Deno and Bun.
+- Includes a `tooth` command-line tool: `npx tooth-number-converter 36`.
 - Parse, format, convert, expand lists and ranges, and describe teeth in English or Vietnamese.
 - Tests cover every tooth in every system, both ways.
 
@@ -132,13 +136,43 @@ Patients bring X-ray reports from abroad, referrals cross borders, and students 
 - **Palmer (Zsigmondy–Palmer).** Common in the UK. A number from the midline (1–8, or A–E for baby teeth) sits inside a right-angle bracket that shows the quadrant. In plain text it is usually written as UR/UL/LR/LL plus the number.
 - **Haderup.** Used in Denmark. `+` means upper and `-` means lower. The sign goes on the midline side of the number. Baby teeth get a leading `0`.
 
-## Using the library
+## npm package
 
 ```sh
-npm install github:picassodental/tooth-number-converter
+npm install tooth-number-converter
 ```
 
-Or copy `src/teeth.js` into your project. It is a single file with no dependencies.
+```js
+// ES modules
+import { convert } from 'tooth-number-converter';
+// CommonJS
+const { convert } = require('tooth-number-converter');
+// Deno
+import { convert } from 'npm:tooth-number-converter';
+// Browser, no build step
+import { convert } from 'https://esm.sh/tooth-number-converter';
+```
+
+TypeScript types are included, so you don't need a separate `@types` package. You can also copy `src/teeth.js` into your project. It is a single file with no dependencies.
+
+### Command line
+
+```sh
+npx tooth-number-converter 36 "#19" UL6
+# Input  FDI  Univ  Palmer  Haderup  Alpha  Tooth
+# 36     36   19    ┌6      -6       LL6    Lower left first molar
+# #19    36   19    ┌6      -6       LL6    Lower left first molar
+# UL6    26   14    └6      +6       UL6    Upper left first molar
+
+npx tooth-number-converter 13-23 --to universal     # 6 7 8 9 10 11
+npx tooth-number-converter 11 --numbers universal   # read 11 as Universal
+echo "18 17 16" | npx tooth-number-converter --to palmer
+npx tooth-number-converter 46 --json --lang vi
+```
+
+If you install it globally (`npm i -g tooth-number-converter`), the command is just `tooth`. The exit code is 1 when any input is invalid, so you can use it in scripts.
+
+### Examples
 
 ```js
 import { convert, parse, format, formatAll, parseList, describe } from 'tooth-number-converter';
@@ -218,6 +252,9 @@ There is no build step. Upload the folder to any static host (GitHub Pages, Netl
 index.html             App shell
 styles.css             Mobile-first styles, light and dark themes
 src/teeth.js           Conversion library (the only file you need as a dependency)
+src/teeth.d.ts         TypeScript types
+bin/tooth.js           Command-line tool
+scripts/build-cjs.mjs  Generates dist/teeth.cjs for require() (runs on npm pack)
 src/odontogram.js      Interactive SVG dental chart
 src/app.js             UI, English and Vietnamese strings
 sw.js                  Offline cache

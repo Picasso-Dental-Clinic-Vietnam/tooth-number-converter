@@ -1,20 +1,69 @@
 {
   "name": "tooth-number-converter",
   "version": "1.0.0",
-  "description": "Convert tooth numbers between FDI (ISO 3950), Universal (ADA), Palmer, Haderup and alphanumeric dental notation. Zero dependencies, mobile-first web app included.",
+  "description": "Convert tooth numbers between FDI (ISO 3950), Universal (ADA), Palmer, Haderup and alphanumeric dental notation. Zero dependencies, ESM + CommonJS + TypeScript types, CLI included.",
   "type": "module",
-  "main": "./src/teeth.js",
-  "exports": { ".": "./src/teeth.js" },
-  "files": ["src/teeth.js", "README.md", "LICENSE"],
+  "main": "./dist/teeth.cjs",
+  "module": "./src/teeth.js",
+  "types": "./src/teeth.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/teeth.d.ts",
+      "import": "./src/teeth.js",
+      "require": "./dist/teeth.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "tooth": "bin/tooth.js",
+    "tooth-number-converter": "bin/tooth.js"
+  },
+  "files": [
+    "src/teeth.js",
+    "src/teeth.d.ts",
+    "dist/teeth.cjs",
+    "bin/tooth.js"
+  ],
+  "sideEffects": false,
   "scripts": {
+    "build": "node scripts/build-cjs.mjs",
     "test": "node --test test/*.test.js",
+    "prepack": "node scripts/build-cjs.mjs",
     "start": "python3 -m http.server 8080"
   },
-  "keywords": ["dental", "dentistry", "tooth", "teeth", "fdi", "iso-3950", "universal-numbering", "palmer", "haderup", "odontogram", "dental-chart", "converter"],
+  "keywords": [
+    "dental",
+    "dentistry",
+    "tooth",
+    "teeth",
+    "fdi",
+    "iso-3950",
+    "universal-numbering",
+    "palmer",
+    "haderup",
+    "odontogram",
+    "dental-chart",
+    "converter",
+    "palmer-notation",
+    "tooth-numbering",
+    "dental-notation",
+    "cli"
+  ],
   "author": "Picasso Dental Clinic (https://picassodental.vn)",
   "homepage": "https://picassodental.github.io/tooth-number-converter/",
-  "repository": { "type": "git", "url": "git+https://github.com/picassodental/tooth-number-converter.git" },
-  "bugs": { "url": "https://github.com/picassodental/tooth-number-converter/issues" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/picassodental/tooth-number-converter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/picassodental/tooth-number-converter/issues"
+  },
   "license": "MIT",
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }

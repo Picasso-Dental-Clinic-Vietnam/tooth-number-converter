@@ -30,3 +30,9 @@ UI strings live in `STR` and `ABOUT` in `src/app.js`; tooth names live in `NAMES
 2. Make your change with tests.
 3. Run `npm test`.
 4. Open a PR describing what changed and why.
+
+## Releasing (maintainers)
+
+1. Bump `version` in `package.json` and commit.
+2. Create a GitHub release tagged `vX.Y.Z` (it must match `package.json`).
+3. The **Publish to npm** workflow runs the tests and publishes with provenance. It needs the `NPM_TOKEN` repository secret.

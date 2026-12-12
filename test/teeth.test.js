@@ -132,3 +132,23 @@ test('Descriptions', () => {
   assert.equal(describe(parse('18').tooth).nickname, 'wisdom tooth');
   assert.equal(describe(parse('71').tooth).eruption, '6–10 months');
 });
+
+test('CommonJS build matches ESM', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const { createRequire } = await import('node:module');
+  execFileSync(process.execPath, [new URL('../scripts/build-cjs.mjs', import.meta.url).pathname]);
+  const cjs = createRequire(import.meta.url)('../dist/teeth.cjs');
+  assert.equal(cjs.convert('36', 'universal'), '19');
+  assert.deepEqual(Object.keys(cjs).sort(), Object.keys(await import('../src/teeth.js')).sort());
+});
+
+test('CLI', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const bin = new URL('../bin/tooth.js', import.meta.url).pathname;
+  const run = (...a) => execFileSync(process.execPath, [bin, ...a], { encoding: 'utf8' }).trim();
+  assert.equal(run('13-23', '--to', 'universal'), '6 7 8 9 10 11');
+  assert.equal(run('#19', 'UL6', '--to', 'fdi'), '36 26');
+  assert.match(run('36'), /Lower left first molar/);
+  assert.equal(JSON.parse(run('46', '--json'))[0].palmer, '6┐');
+  assert.throws(() => run('xx', '--to', 'fdi'));
+});
